@@ -4,8 +4,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-def main():
-    image_path = Path(__file__).resolve().parents[1] / 'data' / 'samples' / 'food.jpg'
+def analyze_image(filename, region):
+    image_path = Path(__file__).resolve().parents[1] / 'data' / 'samples' / filename
     image = cv2.imread(str(image_path))
 
     if image is None:
@@ -17,9 +17,8 @@ def main():
     mask = np.zeros(image.shape[:2], dtype=np.uint8)
     height, width = image.shape[:2]
 
-    rect = (int(width * 0.07), int(height * 0.04),
-            int(width * 0.67), int(height * 0.90))
-
+    rect = (int(width * region[0]), int(height * region[1]),
+            int(width * region[2]), int(height * region[3]))
     bg_model = np.zeros((1, 65), np.float64)
     fg_model = np.zeros((1, 65), np.float64)
 
@@ -37,8 +36,9 @@ def main():
         hsv_image, lower_brown, upper_brown
     )
 
-    browned = (brown_mask > 0) & food_mask
-
+    dark_mask = hsv_image[:, :, 2] < 80
+    burned = dark_mask & food_mask
+    browned = ((brown_mask > 0) | burned) & food_mask
     food_pixels = np.count_nonzero(food_mask)
     brown_pixels = np.count_nonzero(browned)
 
@@ -86,4 +86,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    analyze_image('light.jpg', (0.04, 0.23, 0.86, 0.58))
+    analyze_image('food.jpg', (0.07, 0.04, 0.67, 0.90))
+    analyze_image('heavy.jpg', (0.30, 0.27, 0.45, 0.55))
