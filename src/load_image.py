@@ -8,21 +8,32 @@ def main():
     image = cv2.imread(str(image_path))
 
     if image is None:
-        print(f'Image not found: {image_path}')
+        print('Image not found')
         return
 
     rgb_image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-    print(f'Image size: {rgb_image.shape[1]} x {rgb_image.shape[0]} pixels')
-
-    plt.imshow(rgb_image)
-    plt.title('Original Food Image')
-    plt.axis('off')
-    plt.show()
-
     gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    cv2.imshow('Grayscale Food Image', gray_image)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
+    blurred_image = cv2.GaussianBlur(gray_image, (5, 5), 0)
+
+    plt.figure(figsize=(12, 4))
+
+    plt.subplot(1, 3, 1)
+    plt.imshow(rgb_image)
+    plt.title('Original Image')
+    plt.axis('off')
+
+    plt.subplot(1, 3, 2)
+    plt.imshow(gray_image, cmap='gray')
+    plt.title('Grayscale')
+    plt.axis('off')
+
+    plt.subplot(1, 3, 3)
+    plt.imshow(blurred_image, cmap='gray')
+    plt.title('Gaussian Blur')
+    plt.axis('off')
+
+    plt.tight_layout()
+    plt.show()
 
 
 if __name__ == '__main__':
