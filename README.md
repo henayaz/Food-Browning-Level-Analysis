@@ -1,24 +1,66 @@
 # Food Browning Level Analysis
 
-This project explores how image processing can be used to estimate the browning level of baked food products from photographs.
+This project uses image processing techniques to estimate and classify the browning level of food products.
 
-## Current progress
+## Methodology
 
-The first Python script loads a food photograph, prints its dimensions, and displays it. Browning detection and classification have **not** been implemented yet.
+- Image loading and color conversion
+- Food segmentation using GrabCut
+- Brown color detection using HSV color space
+- Dark and burned area detection
+- Browning percentage calculation and classification
+- Visualization of detected browned areas
 
-## Project structure
+## Browning Classification
 
-- `src/load_image.py` — opens and previews a photo
-- `data/samples/` — location for local test images (not uploaded)
-- `requirements.txt` — Python libraries
+- Lightly Browned: Below 30%
+- Moderately Browned: 30% to below 60%
+- Heavily Browned: 60% and above
 
-## Try it
+## Test Results
 
-1. Install Python 3.10 or newer.
-2. Run `pip install -r requirements.txt`.
-3. Add your own image as `data/samples/food.jpg`.
-4. Run `python src/load_image.py`.
+| Sample | Browning Percentage | Classification |
+|---|---|---|
+| Light toast | 14.62% | Lightly Browned |
+| Medium toast | 47.36% | Moderately Browned |
+| Burned toast | 80.27% | Heavily Browned |
 
-## Next step
+## Result Images
 
-Explore image preprocessing and color information before attempting to identify browned regions.
+### Lightly Browned
+![Light](light_result.png)
+
+### Moderately Browned
+![Moderate](browning_result.png)
+
+### Heavily Browned
+![Heavy](heavy_result.png)
+
+## Technologies Used
+
+- Python
+- OpenCV
+- NumPy
+- Matplotlib
+
+## How to Run
+
+Install the required libraries:
+
+    pip install -r requirements.txt
+
+Run the program:
+
+    python src/load_image.py
+
+The program analyzes three sample images sequentially.
+
+## Limitations
+
+The segmentation region is manually defined for each sample image. Lighting, shadows and background objects may affect the results. Browning percentages are approximate and may vary slightly between runs.
+
+## Future Improvements
+
+- Automatic food region detection
+- Improved segmentation accuracy
+- Testing with different food products and lighting conditions
